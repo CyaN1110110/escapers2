@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>이미지 업로드 | Survey Web App</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="row between">
+          <div>
+            <h1 class="title">이미지 업로드</h1>
+            <p class="subtitle">이미지는 Firebase Storage에 저장됩니다.</p>
+          </div>
+          <div class="row">
+            <a class="btn" href="./index.html">메인</a>
+            <a class="btn" href="./analyze.html">분석</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="card">
+        <section id="authGate" class="hidden">
+          <p class="error">로그인이 필요합니다. 메인에서 로그인 후 다시 시도하세요.</p>
+          <a class="btn primary" href="./index.html">로그인하러 가기</a>
+        </section>
+
+        <section id="formWrap" class="hidden">
+          <form id="uploadForm">
+            <div class="field">
+              <label class="label" for="itemId">문항 ID</label>
+              <input id="itemId" type="text" placeholder="예: Q-001" required />
+            </div>
+
+            <div class="field">
+              <label class="label" for="grade">대상 학년</label>
+              <select id="grade" required>
+                <option value="" selected disabled>선택</option>
+                <option value="elem">초등</option>
+                <option value="middle">중등</option>
+                <option value="high">고등</option>
+                <option value="college">대학/성인</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="label" for="domain">영역</label>
+              <select id="domain" required>
+                <option value="" selected disabled>선택</option>
+                <option value="number">수와 연산</option>
+                <option value="algebra">대수</option>
+                <option value="geometry">기하</option>
+                <option value="probability">확률과 통계</option>
+                <option value="other">기타</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="label" for="imageFile">이미지 첨부</label>
+              <input id="imageFile" type="file" accept="image/*" required />
+              <p class="hint muted">권장: JPG/PNG, 5MB 이하.</p>
+            </div>
+
+            <div class="field">
+              <div class="previewRow">
+                <div class="previewBox">
+                  <img id="previewImg" alt="미리보기" />
+                  <div id="previewPlaceholder" class="muted">미리보기</div>
+                </div>
+
+                <div class="progressBox">
+                  <div class="muted">업로드 진행률</div>
+                  <div class="progressTrack" aria-hidden="true">
+                    <div id="progressBar" class="progressBar"></div>
+                  </div>
+                  <div id="progressText" class="muted">0%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="btnUpload" class="btn primary" type="submit">업로드</button>
+              <button class="btn" type="reset">초기화</button>
+            </div>
+
+            <p id="statusMsg" class="muted" aria-live="polite"></p>
+            <p id="errorMsg" class="error" aria-live="polite"></p>
+
+            <div id="resultBox" class="resultBox hidden">
+              <div class="muted">업로드 결과</div>
+              <div class="mono" id="storagePath"></div>
+              <a id="downloadUrl" class="mono" href="#" target="_blank" rel="noreferrer">다운로드 URL</a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/imageMain.js"></script>
+  </body>
+</html>

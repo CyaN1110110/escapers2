@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>분석 | Survey Web App</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="row between">
+          <div>
+            <h1 class="title">분석</h1>
+            <p class="subtitle">설문 결과(그래프) + 업로드 이미지(앨범)</p>
+          </div>
+          <div class="row">
+            <a class="btn" href="./index.html">메인</a>
+            <a class="btn" href="./survey.html">설문</a>
+            <a class="btn" href="./image.html">업로드</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="card">
+        <section id="authGate" class="hidden">
+          <p class="error">로그인이 필요합니다.</p>
+          <a class="btn primary" href="./index.html">로그인하러 가기</a>
+        </section>
+
+        <section id="contentWrap" class="hidden">
+          <div class="row between">
+            <h2 class="sectionTitle">설문 결과</h2>
+            <button id="btnRefresh" class="btn" type="button">새로고침</button>
+          </div>
+
+          <p class="muted" id="summaryText">-</p>
+
+          <div class="chartsGrid">
+            <div class="chartCard">
+              <div class="muted">Q1. 경험 여부</div>
+              <canvas id="chartQ1"></canvas>
+            </div>
+            <div class="chartCard">
+              <div class="muted">Q2. 경험 횟수</div>
+              <canvas id="chartQ2"></canvas>
+            </div>
+            <div class="chartCard">
+              <div class="muted">Q3. 매력</div>
+              <canvas id="chartQ3"></canvas>
+            </div>
+            <div class="chartCard">
+              <div class="muted">Q4. 난이도</div>
+              <canvas id="chartQ4"></canvas>
+            </div>
+            <div class="chartCard full">
+              <div class="muted">Q5. 선택 기준(복수)</div>
+              <canvas id="chartQ5"></canvas>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="row between">
+            <h2 class="sectionTitle">업로드 이미지 앨범</h2>
+            <div class="row">
+              <select id="albumScope" title="범위">
+                <option value="mine" selected>내 업로드만</option>
+                <option value="all">전체(권한 필요)</option>
+              </select>
+              <button id="btnLoadImages" class="btn" type="button">이미지 불러오기</button>
+            </div>
+          </div>
+
+          <p class="muted" id="imageInfo">-</p>
+          <div id="album" class="albumGrid"></div>
+
+          <p id="statusMsg" class="muted" aria-live="polite"></p>
+          <p id="errorMsg" class="error" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/analyzeMain.js"></script>
+  </body>
+</html>

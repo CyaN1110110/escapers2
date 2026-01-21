@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>설문조사 | Survey Web App</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="row between">
+          <div>
+            <h1 class="title">방탈출 설문 (5문항)</h1>
+            <p class="subtitle">응답은 Firestore에 저장됩니다.</p>
+          </div>
+          <a class="btn" href="./index.html">메인으로</a>
+        </div>
+      </header>
+
+      <main class="card">
+        <section id="authGate" class="hidden">
+          <p class="error">로그인이 필요합니다. 메인에서 로그인 후 다시 시도하세요.</p>
+          <a class="btn primary" href="./index.html">로그인하러 가기</a>
+        </section>
+
+        <section id="formWrap" class="hidden">
+          <form id="surveyForm">
+            <div class="field">
+              <label class="label" for="q1">1) 방탈출을 해본 적이 있나요?</label>
+              <select id="q1" required>
+                <option value="" selected disabled>선택</option>
+                <option value="yes">있다</option>
+                <option value="no">없다</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="label" for="q2">2) 대략 몇 번 정도 해봤나요?</label>
+              <select id="q2" required>
+                <option value="" selected disabled>선택</option>
+                <option value="0">0회</option>
+                <option value="1-2">1~2회</option>
+                <option value="3-5">3~5회</option>
+                <option value="6-10">6~10회</option>
+                <option value="11+">11회 이상</option>
+              </select>
+              <p class="hint muted">q1이 “없다”여도 0회를 선택하면 됩니다.</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="q3">3) 방탈출의 가장 큰 매력은?</label>
+              <select id="q3" required>
+                <option value="" selected disabled>선택</option>
+                <option value="puzzle">퍼즐/문제 풀이</option>
+                <option value="story">스토리/연출</option>
+                <option value="teamplay">팀플레이/소통</option>
+                <option value="immersion">몰입감/공간 경험</option>
+                <option value="thrill">스릴/긴장감</option>
+                <option value="other">기타</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="label">4) 적정 난이도는?</label>
+              <div class="radioGroup" role="radiogroup">
+                <label class="radio"><input type="radio" name="q4" value="easy" required /> 쉬운 편</label>
+                <label class="radio"><input type="radio" name="q4" value="medium" required /> 보통</label>
+                <label class="radio"><input type="radio" name="q4" value="hard" required /> 어려운 편</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label">5) 선택 기준(복수 선택)</label>
+              <div class="checkGrid">
+                <label class="check"><input type="checkbox" name="q5" value="theme" /> 테마/장르</label>
+                <label class="check"><input type="checkbox" name="q5" value="puzzleQuality" /> 문제 퀄리티</label>
+                <label class="check"><input type="checkbox" name="q5" value="story" /> 스토리/연출</label>
+                <label class="check"><input type="checkbox" name="q5" value="difficulty" /> 난이도</label>
+                <label class="check"><input type="checkbox" name="q5" value="time" /> 플레이 시간</label>
+                <label class="check"><input type="checkbox" name="q5" value="price" /> 가격</label>
+                <label class="check"><input type="checkbox" name="q5" value="location" /> 위치/접근성</label>
+                <label class="check"><input type="checkbox" name="q5" value="review" /> 후기/평점</label>
+              </div>
+              <p class="hint muted">최소 1개 이상 선택하세요.</p>
+            </div>
+
+            <div class="actions">
+              <button id="btnSubmit" class="btn primary" type="submit">제출하고 저장</button>
+              <button class="btn" type="reset">초기화</button>
+            </div>
+
+            <p id="statusMsg" class="muted" aria-live="polite"></p>
+            <p id="errorMsg" class="error" aria-live="polite"></p>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/surveyMain.js"></script>
+  </body>
+</html>
